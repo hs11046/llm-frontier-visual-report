@@ -1,12 +1,14 @@
+\hypertarget{individual-contributions}{}
 \section*{Part II. Individual contributions}
 \addcontentsline{toc}{part}{Part II. Individual contributions}
 
+\hypertarget{ruan-lixin}{}
 \subsection*{Ruan Lixin (3036838453)}
 \addcontentsline{toc}{subsection}{Ruan Lixin}
 \paragraph{Auditing the license data.}
 I developed the Chapter~1 leaderboard explorer and led the redesign of the shared website. My Python prototype exposed a data issue. The original license mapping covered only 53.2\% of the 52,170 rows in the overall leaderboard. For example, it recognized \texttt{Apache-2.0} but missed \texttt{Apache 2.0}, a label used on 6,779 rows. I normalized variants through explicit aliases and checked historical model-card evidence for four ambiguous models. Classification coverage reached 99.97\%, with 15 rows still marked unknown.
 
-I used classification coverage to check the mapping rules. The historical model-card review covered specific releases, so I kept the source license visible in the model table and retained a separate category for unresolved cases. The Apache/MIT toggle lets readers inspect the narrower license group without changing which models are in the snapshot.
+I checked how 40 distinct license strings mapped to the four dashboard categories. Coverage measured how many records received a classification. The historical model-card review covered specific releases, so I kept the source license visible in the model table and retained a separate category for unresolved cases. The Apache/MIT toggle lets readers inspect the narrower license group without changing which models are in the snapshot.
 
 \paragraph{Choosing the baseline and chart views.}
 The final May 2023 snapshot contained only 13 models, and early proprietary coverage was limited. I kept empty positions visible and used February 2024, the first complete Top~50, as the baseline for the main share comparison. Tied entries remain in the selection and are grouped by outlines in the ranked view. The actual number of selected models determines the denominator. This matters because a normalized composition chart can make a small roster look complete.
@@ -16,28 +18,35 @@ I built separate views for composition and frontier rank. The composition view t
 \paragraph{Refining the month comparison.}
 The first range gesture required a hold before dragging. I switched to a direct horizontal drag and kept a click for selecting a single month. The comparison card shows both endpoint shares and their difference, while the chart preserves the months in between. From February 2024 to September 2026, the share drops from 80\% to 18\%, a difference of 62 percentage points, with the 2025 rebound still visible (Figure~\ref{fig:contrib-rl-month-comparison}).
 
-Readers can click the composition Insight to return to the full Top~50 or jump to the Top~10 frontier view to inspect the rank gap. The transition keeps model blocks recognizable and respects the reduced-motion setting.
+Readers can click the composition Insight to return to the full Top~50 or jump to the Top~10 frontier view to inspect the rank gap. The transition keeps model blocks recognizable and respects the reduced-motion setting. Changing the category also changes the underlying comparison. In September 2026 the highest-ranked open-weight model was seventeenth in the overall ranking. Switching to coding put Kimi K3 Max at rank ten. The same control therefore lets a reader test whether a statement about the overall leaderboard also holds within one task.
 
-\begin{figure}[!htbp]
+\paragraph{Website architecture and verification.}
+I redesigned the shared navigation and chapter layouts so that readers could expand a dashboard, inspect a selection in full screen and return to the story with that selection intact. I checked this behavior across screen sizes and documented the results for the team. Figure~\ref{fig:contrib-rl-month-comparison} shows the month comparison inside the shared Storyboard.
+
+\clearpage
+I checked the redesign against the earlier implementation at the level of both data and visible state. The API responses used for the comparison retained the same values. In browser tests, expanding and collapsing a chapter preserved the same embedded dashboard instance. A selected date, filter or zoom range therefore survived a change of view. I also checked direct entry to individual dashboards, focus after leaving full screen, and navigation on narrow screens. These checks helped separate a changed layout from an unintended change to an analysis.
+
+
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/contrib_rl_month_comparison.png}
 \caption{Chapter~1 month comparison in the expanded Storyboard panel. The selection spans the first complete Top~50 in February 2024 and the latest snapshot in September 2026. The comparison card shows the endpoint shares above the monthly series.}
 \label{fig:contrib-rl-month-comparison}
 \end{figure}
 
-\FloatBarrier
 \paragraph{Reflection.}
 Next time, I would set up a small regression fixture for license aliases, unknown values, tied ranks and underfilled months before building the first chart. I would also test single-month selection and range comparison as soon as the timeline becomes interactive. Those checks would make the data and interaction decisions easier to verify during integration.
 
 \clearpage
+\hypertarget{huang-shan}{}
 \subsection*{Huang Shan (3036807507)}
 \addcontentsline{toc}{subsection}{Huang Shan}
 \paragraph{Proposal framing and data-feasibility pruning.}
-I coordinated the project proposal, developed the Chapter~5 synthesis dashboard, assembled the first version of the shared website, and coordinated final integration and reporting. Early in the project, our group started from a broad interest in AI and economics. Across nineteen logged proposal-stage iterations, I organized the initial inventory of public datasets, mapped candidate fields to chart specifications, and worked with each chapter owner to turn individual source audits into one testable five-chapter storyline.
+I coordinated the project proposal, developed the Chapter~5 synthesis dashboard, assembled the first version of the shared website, and coordinated final integration and reporting. Early in the project, our group started from a broad interest in AI and economics. I organized the initial inventory of public datasets, mapped candidate fields to chart specifications, and worked with each chapter owner to turn individual source audits into one testable five-chapter storyline.
 
 That feasibility audit changed our design substantially before coding began. Four tempting ideas from early drafts had to be retired once we inspected the raw schemas: a firm-to-firm AI talent Sankey diagram (the Stanford AI Index provides only country-level netflow balances), user-level switching between proprietary and open-weight models (the 140K Arena battle log contains no user identifiers), vendor-level enterprise adoption (U.S.\ Census BTOS records broad AI use only and suppresses 18.4\% of detailed cells), and historical Hugging Face download curves (only a cross-sectional snapshot was available). Rather than masking those gaps with synthetic joins, I steered the group toward five domain-bounded chapters linked at the organization level, and later revised the opening \emph{00~Preface} so readers enter from our research motivation with the boundary between association and causation stated upfront (Figure~\ref{fig:contrib-hs-storyboard}).
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/contrib_hs_storyboard.png}
 \caption{Opening Storyboard and \emph{00~Preface} of the unified visual report (Huang Shan and Ruan Lixin). The left rail separates the five narrative chapters from the five interactive dashboards, while the preface states the project objective, scope (41 monthly leaderboard observations across 2023--2026) and causal boundaries.}
@@ -47,9 +56,10 @@ That feasibility audit changed our design substantially before coding began. Fou
 \paragraph{Iterating Chapter~5 from a three-screen prototype to a two-screen synthesis.}
 In Chapter~5 (Section~\ref{sec:synthesis}, Table~\ref{tab:ch5cases} and Figure~\ref{fig:ch5linked}), my hardest visual-design challenge was avoiding cognitive overload. An early three-screen prototype placed organization selectors inside the dark header banner, inserted a wide summary box above the charts that pushed Panel~5.1 below the fold, and added a third screen containing a dense organization summary table that duplicated figures already shown in the charts. During self-testing and team review, I realized that the extra table encouraged readers to scan static rows instead of interacting with the linked curves, while redundant view selectors and Clear buttons complicated switching between embedded and full-screen views.
 
-I refactored the synthesis into two disciplined views sharing a compact left rail for the consolidated \emph{Insight} card, screen switcher and \emph{Back to panel} control. Screen~1 (\emph{The shift}, Figure~\ref{fig:contrib-hs-ch5-overview}) pairs four headline KPI cards with two macro comparisons: Panel~5.1 contrasts the first Arena snapshot (8 May 2023, pool of 10 models, all open-weight) against the latest snapshot (11 September 2026, pool of 401 models, 10/10 proprietary Top~10 and 16--18\% open-weight Top~50), explicitly annotating pool sizes so readers do not misread a ten-model early list as equivalent to a 401-model roster; Panel~5.2 aligns quarterly proprietary vote shares above quarterly new Hugging Face repositories with a vertical \emph{End of main window} marker at 2025Q4, separating incompatible units after an earlier dual-axis draft proved visually misleading under rescaling.
+\par\clearpage
+I refactored the synthesis into two views sharing a compact left rail for the consolidated \emph{Insight} card, screen switcher and \emph{Back to panel} control. Screen~1 (\emph{The shift}, Figure~\ref{fig:contrib-hs-ch5-overview}) pairs four headline KPI cards with two macro comparisons: Panel~5.1 contrasts the first Arena snapshot (8 May 2023, pool of 10 models, all open-weight) against the latest snapshot (11 September 2026, pool of 401 models, 10/10 proprietary Top~10 and 16\% permissively licensed and 18\% open-weight in the Top~50), explicitly annotating pool sizes so readers do not misread a ten-model early list as equivalent to a 401-model roster; Panel~5.2 aligns quarterly proprietary vote shares above quarterly new Hugging Face repositories with a vertical \emph{End of main window} marker at 2025Q4, separating incompatible units after an earlier dual-axis draft proved visually misleading under rescaling.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/contrib_hs_ch5_overview.png}
 \caption{Delivered Chapter~5 Screen~1/2 (\emph{The shift}). Headline KPI cards summarize cross-chapter endpoints above Panels~5.1 (first versus latest Top~10 with pool sizes) and~5.2 (aligned Arena vote share and quarterly Hugging Face repositories with the 2025Q4 \emph{End of main window} boundary).}
@@ -61,7 +71,7 @@ Part~I illustrates Screen~2 (\emph{Compare the evidence}) through Google, a list
 
 Just as importantly, the other two panels expose where public evidence stops. Panel~5.4 outlines only two Anthropic models with Epoch training-cost estimates, peaking at \$25.9 million---a single-run estimate far below the \$7 billion annual spending reported in Chapter~3---reminding readers that sparse model-level cost disclosures cannot be equated with full lab budgets. Panel~5.6 displays \emph{No direct match} and leaves the five indexed public stocks (\texttt{MSFT}, \texttt{GOOGL}, \texttt{META}, \texttt{AMZN}, \texttt{NVDA}) as unhighlighted peer context rather than plotting a fabricated zero line. Designing for honest missingness turned out to be the central analytical lesson of Chapter~5.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/contrib_hs_ch5_anthropic.png}
 \caption{Delivered Chapter~5 Screen~2/2 (\emph{Compare the evidence}) with \emph{Anthropic} selected. Synchronized views link rank trajectory (Panel~5.3, log scale), two matched Epoch training-cost points (Panel~5.4) and recorded vote share (Panel~5.5, 16.9\%), while leaving Panel~5.6 explicitly unmatched for a private lab.}
@@ -69,11 +79,12 @@ Just as importantly, the other two panels expose where public evidence stops. Pa
 \end{figure}
 
 \paragraph{Multi-stack integration, workflow coordination and personal reflection.}
-Beyond Chapter~5, I assembled the first integrated local Flask/HTML web application that brought together five independently built chapter prototypes spanning React/Vite, Dash/Plotly, Flask/Plotly, standalone HTML/JS and Apache ECharts. I standardized the interface language to English, applied Wong Yan Yuet's Chapter~3 overview and color specification during integration, adjusted Chapter~1's overview figure to foreground the frontier rank gap, and later worked closely with Ruan Lixin to transition every chapter into the Figma-redesigned shell that preserves filter state across embedded and full-screen views. Throughout the final month, I managed the GitHub repository and pull-request reviews, verified student identifiers and numerical claims against the bundled datasets, drafted the bilingual demonstration script, and coordinated the final pdf\LaTeX{} manuscript, self-contained Moodle work package and group AI usage disclosure.
+Beyond Chapter~5, I assembled the first integrated local Flask/HTML web application that brought together five independently built chapter prototypes spanning React/Vite, Dash/Plotly, Flask/Plotly, standalone HTML/JS and Apache ECharts. I standardized the interface language to English, applied Wong Yan Yuet's Chapter~3 overview and color specification during integration, adjusted Chapter~1's overview figure to foreground the frontier rank gap, and later worked closely with Ruan Lixin to transition every chapter into the Figma-redesigned shell that preserves filter state across embedded and full-screen views. During final integration, I managed the GitHub repository and pull-request reviews, verified student identifiers and numerical claims against the bundled datasets, drafted the bilingual demonstration script, and coordinated the final pdf\LaTeX{} manuscript, self-contained Moodle work package and group AI usage disclosure.
 
-Looking back on the process, two lessons stand out. First, enforcing data-coverage boundaries early saved us from producing polished but misleading charts---keeping pool sizes, partial years and unmatched private-lab series visible made the final conclusions far more defensible during critique. Second, if I were to lead a similar multi-author visual analytics project again, I would lock a shared canonical entity-mapping file and a single front-end charting library in Week~2 rather than allowing five separate stacks and ten naming conventions to diverge before integration. That upfront contract would cut integration overhead in half and leave more time for cross-chapter user testing.
+Looking back on the process, two lessons stand out. First, enforcing data-coverage boundaries early saved us from producing polished but misleading charts---keeping pool sizes, partial years and unmatched private-lab series visible made the final conclusions far more defensible during critique. Second, if I were to lead a similar multi-author visual analytics project again, I would lock a shared canonical entity-mapping file and a single front-end charting library in Week~2 rather than allowing five separate stacks and ten naming conventions to diverge before integration. I expect those shared specifications would reduce integration work and leave more time for cross-chapter user testing.
 
 \clearpage
+\hypertarget{qi-yingying}{}
 \subsection*{Qi Yingying (3036791019)}
 \addcontentsline{toc}{subsection}{Qi Yingying}
 
@@ -86,7 +97,7 @@ I wrote a feasibility analysis of commercial scale, investment, publications and
 
 I tested the academic part of the question against ETO's \emph{Publications} dataset and \emph{AI publications} category. Looking up the institutional aliases and checking the year and completeness fields produced six series. DeepSeek had no matching publication record. I left it out of this comparison because an absent record could not establish zero output. Of the five listed firms with financial records, only Alphabet and Meta had matched paper counts. The group means and standardized heatmap in my feasibility sketch would have hidden which institutions actually contributed observations. I chose to show the counts for each named organization and compare complete years. I documented the remaining decisions for the proposal (Table~\ref{tab:contrib-qy-feasibility}).
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering\small
 \caption{Two feasibility decisions that narrowed Chapter~2.}
 \label{tab:contrib-qy-feasibility}
@@ -103,26 +114,26 @@ Business adoption by supplier & The U.S.\ Census survey identifies the size and 
 \paragraph{Dashboard design and interaction testing.}
 I used feedback on the diagram I drew for our first class discussion to revise the Plotly/Dash prototype. Its stock-price lines made comparing firms difficult, and the same color could represent different organizations across charts. I replaced prices with 225 monthly capitalization estimates for five issuers, matching each month's last available close to its historical share count. I extracted 17 full-year revenues from SEC filings and paired the two time-series charts with share bars. The two 2026 filings cover only Microsoft and NVIDIA. When I traced the apparent jump in Microsoft's share in the last bar back to these filings, I found that its denominator had lost three firms. The resulting layout (Figure~\ref{fig:contrib-ch2-dashboard}) lets a reader see how a firm can grow in dollars yet lose ground within the group (Section~\ref{sec:commercial-scale}, Table~\ref{tab:ch2-shares}).
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/ch2_dashboard.png}
-\caption{Delivered Chapter~2 dashboard. The filters on the left apply across all four panels. The absolute and relative measures for listed firms occupy the central panel, and the private-lab, revenue-comparison and publication views appear on the right.}
+\caption{Delivered Chapter~2 dashboard. The filters on the left apply across all four panels. The absolute and relative measures for listed firms occupy the central panel, and the AI-lab, revenue-comparison and publication views appear on the right.}
 \label{fig:contrib-ch2-dashboard}
 \end{figure}
 
-The early revenue plot combined full-year sales with 34 lab run-rate observations. A lab's run rate annualizes its sales pace on a reporting date, whereas a filing totals an issuer's sales over the fiscal year. I separated the series, placed a dot at each lab observation, and added the linear/logarithmic switch. When I compared reports at the same December endpoints in 2024 and 2025, the linear view showed that OpenAI added more annualized dollars. On the log scale, Anthropic's larger proportional gain became visible. I still wanted to show the difference in absolute scale. I grouped the revenue tiles by organization type and used the latest observation available by the selected end year. Some labs occupied too little space for an internal label, so I specified external labels and left the exact amount and date available on hover. For the publication panel I kept the incomplete 2025 observations visible and distinguished them with a dashed segment. Matching sales to the two complete publication years revealed that Alphabet and Meta both grew sales while recording fewer indexed AI papers (Figures~\ref{fig:ch2-labs}--\ref{fig:ch2-papers}).
+The early revenue plot combined full-year sales with 34 lab run-rate observations. A lab's run rate annualizes its sales pace on a reporting date, whereas a filing totals an issuer's sales over the fiscal year. I separated the series, placed a dot at each lab observation, and added the linear/logarithmic switch. When I compared reports at the same December endpoints in 2024 and 2025, the linear view showed that OpenAI added more annualized dollars. On the log scale, Anthropic's larger proportional gain became visible. I still wanted to show the difference in absolute scale. I grouped the revenue tiles by organization type and used the latest observation available by the selected end year. Some labs occupied too little space for an internal label, so I specified external labels and left the amount and the corresponding fiscal year or lab reporting date available on hover. For the publication panel I kept the incomplete 2025 observations visible and distinguished them with a dashed segment. Matching sales to the two complete publication years revealed that Alphabet and Meta both grew sales while recording fewer indexed AI papers (Figures~\ref{fig:ch2-labs}--\ref{fig:ch2-papers}).
 
-\paragraph{Cross-panel interaction testing.}
-In the Dash prototype, selecting a region of a plot could change both the organization and the time interval. I wanted to compare the selected company's trajectory with peers over the years the reader had chosen. I asked for a selection that picked organizations alone and left the others visible at lower opacity. When I moved the chapter into the shared ECharts site, I linked all four panels to the organization selected by a click, with a separate control to hide peers. My first tests exposed two failures. Clicking the valuation-share panel could make other views disappear, and clearing a selection could leave the lab curves grey after the other charts had recovered. I revised the shared selection logic and checked the following sequence. I selected one organization, clicked a second, changed the years, then cleared the chart selection. The second click replaced the first, and clearing restored the prior organizations while keeping the current years. I also checked that hiding peers preserved each company's original share denominator. Figure~\ref{fig:contrib-qy-reset} shows the final select-and-clear behavior in the publication panel.
+\paragraph{Testing linked selections.}
+In the Dash prototype, selecting a region of a plot could change both the organization and the time interval. I wanted to compare the selected company's trajectory with peers over the years the reader had chosen. I asked for a selection that picked organizations alone and left the others visible at lower opacity. When I moved the chapter into the shared ECharts site, I linked all four panels to the organization selected by a click, with a separate control to hide peers. My first tests exposed two failures. Clicking the valuation-share panel could make other views disappear, and clearing a selection could leave the lab curves grey after the other charts had recovered. I revised the shared selection logic and checked the following sequence. I selected one organization, clicked a second, changed the years, then cleared the chart selection. The second click replaced the first, and clearing restored the prior organizations while keeping the current years. I also checked that hiding peers preserved the original denominators of the two listed-company share charts. Figure~\ref{fig:contrib-qy-reset} shows the final select-and-clear behavior in the publication panel.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
-\begin{subfigure}[t]{.475\linewidth}
+\begin{subfigure}[t]{.42\linewidth}
   \centering
   \includegraphics[width=\linewidth]{figures/contrib_qy_selected.png}
   \caption{Alphabet selected}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{.475\linewidth}
+\end{subfigure}\hspace{.04\linewidth}
+\begin{subfigure}[t]{.42\linewidth}
   \centering
   \includegraphics[width=\linewidth]{figures/contrib_qy_cleared.png}
   \caption{Selection cleared}
@@ -134,9 +145,15 @@ In the Dash prototype, selecting a region of a plot could change both the organi
 \paragraph{Group feedback and report writing.}
 I reviewed the other dashboards and suggested common positions for titles, insights and controls, as well as equal heights for the two Chapter~3 overview charts. On a short desktop window (about $1466\times613$ pixels), I found that Chapter~2's fixed-height layout hid the lower legends. I restored scrolling for those window sizes and submitted the revisions through the group's pull-request workflow.
 
-I contributed to writing and reviewing the proposal, final report and AI usage report. I brought the source-coverage decisions into the proposal. Later, I reorganized the group's report material in \LaTeX{} so chapters, captions and cross-references followed a common structure. For Chapter~2 I ordered the analysis around questions that readers could answer from the figures, and checked the examples against the dashboard. For the AI usage report I selected representative prompts from my Copilot sessions and checked their English translations. In a future project I would specify what a filter should change, and what it should preserve, alongside each initial chart sketch. Testing those expectations early would have caught both the missing peers and the stale highlights before integration.
+I contributed to writing and reviewing the proposal, final report and AI usage report. I brought the source-coverage decisions into the proposal. Later, I reorganized the group's report material in \LaTeX{} so chapters, captions and cross-references followed a common structure. For Chapter~2 I ordered the analysis around questions that readers could answer from the figures, and checked the examples against the dashboard. For the AI usage report I selected representative prompts from my Copilot sessions and checked their English translations.
+
+\paragraph{Reflection and lessons learned.}
+My main difficulty was that our topic was not focused enough at the start. I searched broadly across commercial scale, investment, publications, patents, downloads, jobs and adoption before we had confirmed which comparisons the available records could support. During integration, many datasets I had expected to use were difficult to connect or visualize meaningfully. The resulting evidence was mostly numeric, but the measures often described different populations, periods and units. Some series were too sparse to make the patterns behind our initial hypotheses visually clear, and collecting more numbers alone would not have solved that structural mismatch.
+
+If I faced a similar project again, I would first narrow the question and make a data inventory that records each dataset's unit of observation, time coverage, variable types, missingness and joinable entities. I would then build a small end-to-end prototype to test whether the intended comparison is visible before expanding data collection. Where the evidence is numeric-only or incomparable, I would either find a genuinely complementary data type, such as text or geographic context, or state that the question cannot be answered with the available sources. This would help distinguish a promising idea from a feasible visual analysis earlier and keep unsupported hypotheses out of the final storyline.
 
 \clearpage
+\hypertarget{wong-yan-yuet}{}
 \subsection*{Wong Yan Yuet (3036656879)}
 \addcontentsline{toc}{subsection}{Wong Yan Yuet}
 
@@ -150,15 +167,15 @@ For Chart~3.1, I worked primarily with the Epoch AI model-level dataset. My firs
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=.66\linewidth]{figures/contrib_wyy_training_cost.png}
-\caption{Chapter~3 training-cost view (Chart~3.1) during dashboard refinement. The logarithmic vertical axis spans 2023 U.S.\ dollar estimates across multiple orders of magnitude while letting readers filter by access mode and compare academic, industrial, open-weight and closed-weight patterns alongside the ecosystem-wide trend ($\approx 1.8{\times}/\text{yr}$).}
+\includegraphics[width=.64\linewidth]{figures/contrib_wyy_training_cost.png}
+\caption{Chapter~3 training-cost view (Chart~3.1) during dashboard refinement. The logarithmic vertical axis spans 2023 U.S.\ dollar estimates across multiple orders of magnitude while letting readers filter by access mode and compare academic, industrial, open-weight and closed-weight patterns alongside the fitted trend for this sample ($\approx 1.8{\times}/\text{yr}$).}
 \label{fig:contrib-wyy-training-cost}
 \end{figure}
 
 Incomplete cost data created another challenge. Where training compute was available without a corresponding training-cost estimate, I tested a FLOP-to-cost conversion to produce a consistent compute-cost proxy. This required an important distinction: estimated compute cost is not equivalent to a developer's total expenditure, which may also include failed experiments, researchers, data acquisition, infrastructure, post-training and evaluation. I consequently revised the dashboard language to avoid presenting estimated training-compute costs as audited expenditure. I also classified models by academic versus industrial origin and by open- versus closed-weight accessibility. Initially, I expected open-weight models to remain more accessible to academia. Instead, the visualization showed that many high-cost open-weight models were also produced by well-funded industrial organizations. I therefore refined the conclusion: the increasing barrier is associated with frontier-scale training itself, rather than only with proprietary models.
 
 \paragraph{Reconciling different growth-rate estimates.}
-A major analytical issue emerged when my regression produced an ecosystem-wide cost-growth rate of approximately $1.8\times$ per year rather than the approximately $3.5\times$ frontier growth rate I initially expected. I checked the filtering and regression before realizing that the figures measure different populations. My regression includes a broader set of released models, including many mid-sized and increasingly efficient models, whereas the higher growth estimate represents movement of the upper frontier or cost envelope. This changed how I presented the result. Instead of forcing my chart to reproduce a predefined statistic, I retained the rate supported by the chosen sample and distinguished ecosystem-wide growth from frontier-boundary growth. This was an important lesson from the project: quantitative results can only be compared after confirming that their definitions, samples and time periods are consistent.
+I initially expected training costs at the frontier to grow by about $3.5\times$ per year. The fitted annual factor was $1.83\times$. Reviewing the filters and regression showed why it answered a different question. The fit includes all 288 qualifying records, including mid-sized models, rather than following only the most expensive releases. Only 29 of those records contain a cost estimate in the source. For the remaining 259 we estimated compute cost from FLOPs. We did not estimate a separate growth rate for the upper frontier. This changed how I presented the result. Instead of forcing my chart to reproduce a predefined statistic, I retained the rate supported by the chosen sample and distinguished ecosystem-wide growth from frontier-boundary growth. This was an important lesson from the project: quantitative results can only be compared after confirming that their definitions, samples and time periods are consistent.
 
 \paragraph{Designing the small-lab cost barrier.}
 Chart~3.2 required the greatest conceptual iteration. I initially considered comparing each laboratory's funding with an annual average frontier cost. However, the result was difficult to interpret and mixed funding observations from different dates. I therefore moved to a common contemporary benchmark based on the approximately \$366 million estimated training-compute cost of GPT-4.5 in the dataset, defining a ``frontier-run equivalent'' as:
@@ -169,7 +186,7 @@ This gives the chart an intuitive $1.0\times$ threshold representing one benchma
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=.45\linewidth]{figures/contrib_wyy_cost_barrier.png}
+\includegraphics[width=.49\linewidth]{figures/contrib_wyy_cost_barrier.png}
 \caption{Delivered Chapter~3 funding comparison card (Chart~3.2). The dashed $1{\times}$ benchmark scales reported startup financing and illustrative academic budgets against the estimated \$366 million compute cost of one GPT-4.5 run on a logarithmic axis.}
 \label{fig:contrib-wyy-cost-barrier}
 \end{figure}
@@ -181,7 +198,7 @@ Designing the three views also required me to avoid overstating individual stati
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=.92\linewidth]{figures/contrib_wyy_academic_exit.png}
+\includegraphics[width=\linewidth]{figures/contrib_wyy_academic_exit.png}
 \caption{Delivered Chapter~3 ``Triple Moat'' card (Section~3.3). Three coordinated views connect declining independent academic share of notable models (left) with the logarithmic training-compute gap (center) and multi-billion-dollar annual spending at Anthropic and OpenAI (right).}
 \label{fig:contrib-wyy-academic-exit}
 \end{figure}
@@ -192,6 +209,8 @@ The most important lesson from Chapter~3 was that producing a persuasive visuali
 I also learned to be more cautious when filling gaps in imperfect datasets. Estimating compute cost from FLOPs can support comparison when its assumptions are explicitly stated, but treating valuation as spendable capital changes the meaning of the underlying data. Similarly, logarithmic scales solved an important visualization problem but required careful labeling so that readers would not interpret vertical distance as a linear dollar difference. Overall, my contribution evolved from demonstrating a predetermined ``cost cliff'' into testing whether that argument was actually supported by the available evidence. The final analysis is consequently more restrained than my initial design, but also more defensible: the evidence does not show that academia and smaller laboratories can no longer contribute to AI research, but it does indicate that independently training general-purpose models at the absolute frontier has become increasingly concentrated among organizations with exceptional access to capital and large-scale computing infrastructure.
 
 \clearpage
+\begingroup
+\hypertarget{wang-ling}{}
 \subsection*{Wang Ling (3036839055)}
 \addcontentsline{toc}{subsection}{Wang Ling}
 \paragraph{From a broad storyline to measurable questions.}
@@ -202,44 +221,46 @@ An early plan proposed a dual-axis ``scissors gap'' between proprietary evaluati
 \paragraph{Checking a changing model roster.}
 The Arena roster grew from 66 models in 2024Q1 to 291 in 2025Q4. I compared the full roster with 61 models having valid vote records at all eight quarter-end snapshots. Within each snapshot I divided proprietary recorded evaluations by the corresponding total, without adding successive snapshots. The full-roster share rose from 50.28\% to 56.17\%; the fixed-cohort share rose from 50.74\% to 64.23\%. The direction persisted, but the different trajectories showed why the sample definition mattered. I retained both series rather than choosing the more dramatic increase. The fixed cohort excludes new entrants, so it is a sensitivity check rather than a replacement.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/contrib_wl_overview.png}
 \caption{Chapter 4 dashboard in the common 2024--2025 window. Evaluation share and repository supply retain separate units, while the Fixed 61 control exposes an alternative sample definition.}
 \label{fig:contrib-wl-overview}
 \end{figure}
-
+\clearpage
 \paragraph{Rebuilding weekly exposure.}
 I read all seven 140k shards rather than treating one file as the full sample. Removing ten same-model pairings left 135,624 battles and 271,248 model appearances. Each battle contributed one appearance for each side. Weekly exposure divided a model's appearances by all appearances that week, even when only a few curves were selected. This prevented the selector from silently redefining the denominator.
 
 The curated Top-5 table contained only weeks in which those models appeared, so it could not independently supply a complete weekly sample-volume strip. Rebuilding from the raw records recovered all 15 week buckets and all 53 models. The boundary weeks had only four observed days each. I marked them as partial and provided a Full weeks control. The Top-5 combined share was 28.03\% in the week beginning 2 June, 15.73\% in the final full week and 13.94\% in the partial final week. This showed how coverage can change an endpoint. I also kept ``both bad'' separate from ordinary ties: 15,754 battles, or 11.62\%, received this outcome.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/contrib_wl_full_weeks.png}
 \caption{Exposure with Full weeks enabled in the battle window. Removing the partial boundary weeks changes coverage while retaining all-model weekly denominators for the selected curves.}
 \label{fig:contrib-wl-full-weeks}
 \end{figure}
-
 \paragraph{Preserving missing values.}
 The talent window contained 674 observations out of 693 possible country-month combinations. I preserved the 19 missing combinations rather than treating absence as zero netflow. In BTOS, 199 of 1,080 industry-period cells for actual AI use were suppressed, about 18.4\%. The national series did not contain these suppressed values. I therefore used the 54-period national series as the main adoption view and kept the detailed industry comparison outside the four-panel core. This reduced density without inventing missing industry estimates.
 
 \paragraph{Making the links explicit.}
 I implemented global date filtering and date pinning, while restricting model selection to Exposure and country selection to Talent. Pinning compares nearby real observations with their actual dates; it does not generate observations for unrecorded days. Quarterly, weekly, monthly and fortnightly records retain their own time keys. This also explained why the battle preset needed to include Monday week keys even though the first actual battle occurred on Thursday.
 
+\clearpage
 \paragraph{Iterating the interface.}
 My first overview contained twelve analytical panels. Reviewing the chapter's role led me to reduce the main display to four groups and keep secondary analyses outside the core. I revised the standalone interface to English, identified Chatbot Arena as the evaluation source, shortened the text and fitted the desktop layout to one screen. Small screens used view tabs rather than shrinking every chart. Browser checks covered presets, country and model controls, full-week selection, date linking and export. Later ECharts migration and shared-site integration were separate team contributions; my work supplied the initial dashboard, curated data and interaction rules.
 
 For adoption, I retained a toggle for pointwise approximate 90\% intervals, using the estimate plus or minus 1.645 standard errors. The final 10.0\% estimate had an interval of about 9.64\%--10.36\%. I used selected Epoch Publication date records as time references. The survey measures broad U.S.\ business AI use, so changing a model or talent country must not change its population.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/contrib_wl_adoption.png}
 \caption{U.S.\ business adoption on All dates with the 90\% interval enabled. Shading expresses survey uncertainty; selected model events provide temporal reference points rather than a business-to-model connection.}
 \label{fig:contrib-wl-adoption}
 \end{figure}
-
 \paragraph{Lessons and future improvements.}
 My main lesson was that linked charts need a clear data contract before visual polish. A control can make a display feel connected while quietly changing a denominator or implying an absent relationship. I learned to identify what one row represents, check valid dates and distinguish snapshot shares from accumulated counts. Preparing a short demonstration also exposed explanations that were too technical, particularly the difference between evaluation share, winning and exposure.
 
 Next time, I would prepare a small data dictionary and boundary checks before the first prototype. I would test partial weeks, missing months, changing rosters, empty selections and out-of-coverage dates from the start. I would also agree earlier on the chapter's four questions and the shared charting framework. These steps would reduce repeated layout work and leave more time to test whether a new reader understands the controls and evidence.
+
+\par
+\endgroup

@@ -5,7 +5,7 @@ The cost of training a leading model tells us little about how often people enco
 \subsection{Did model supply contract as proprietary evaluation share grew?}
 For each quarter we take the last available overall Arena snapshot. We divide the sum of recorded votes for models labeled proprietary by the sum for all models with vote records in that snapshot. Each snapshot contributes one share. Adding successive snapshots would count many of the same votes repeatedly. A second series counts model repositories newly created on Hugging Face during each quarter. Separate panels with aligned quarters preserve the units of each measure (Figure~\ref{fig:ch4supply})~\cite{arena,aiindex,hf}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{subfigure}[b]{.475\linewidth}
 \centering
@@ -28,9 +28,9 @@ A vote recorded for a model reflects a chance to be evaluated. The public Arena 
 
 The five most frequently displayed models accounted for 47,190 of 271,248 appearances (17.4\%). Figure~\ref{fig:ch4exposure} shows the individual series for two Gemini 2.5 variants, Claude Opus 4, Mistral Medium and a Qwen3 variant. Summing the five shares gives a peak of 28.03\% in the week beginning 2 June and 15.73\% in the last full week, beginning 14 July. Claude Opus 4 alone fell from 7.76\% to 2.12\% across these weeks. The five models accounted for 13.94\% in the partial final week. Selecting \emph{Full weeks} excludes the endpoint and leaves the decline from the June peak visible. Preference comparisons would additionally require battle outcomes.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
-\begin{subfigure}[b]{.85\linewidth}
+\begin{subfigure}[b]{.98\linewidth}
 \centering
 \includegraphics[width=\linewidth]{figures/ch4_model-legend.png}\par
 \includegraphics[width=\linewidth]{figures/ch4_exposure.png}
@@ -38,12 +38,12 @@ The five most frequently displayed models accounted for 47,190 of 271,248 appear
 \end{subfigure}\par\smallskip
 \begin{subfigure}[b]{.47\linewidth}
 \centering
-\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio]{figures/ch4_talent.png}
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{figures/ch4_talent.png}
 \caption{U.S. talent netflow}\label{fig:ch4talent}
 \end{subfigure}\hfill
 \begin{subfigure}[b]{.47\linewidth}
 \centering
-\includegraphics[width=\linewidth,height=4.4cm,keepaspectratio]{figures/ch4_adoption.png}
+\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{figures/ch4_adoption.png}
 \caption{U.S. business AI adoption}\label{fig:ch4adopt}
 \end{subfigure}
 \caption{The battle sample covers 17 April--24 July 2025, with four observed days in each shaded boundary week. Netflow is a 12-month rolling indicator for leading AI authors and inventors. The survey band gives pointwise 90\% intervals for employer businesses reporting AI use in the preceding two weeks.}

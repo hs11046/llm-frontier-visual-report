@@ -23,30 +23,32 @@ Deep-link/reload checks pass for Chapter 1 `?category=coding` and Chapter 5 `?se
 
 Actual failed-load checks abort the Chapter 5 iframe document request and, separately, its bundle API request. Both produce a visible error and explicit Retry button, then recover after interception is removed. The target iframe element/window/parent/source and another live chapter's document and group/year filters remain intact. An additional injected error verifies replay of the target's last view and selection. Functional runs report zero page errors; a root/raw/explore application-resource sweep reports no failed requests.
 
-## Reproduce
+## Reproduce the checks included in this package
+
+Start the dashboard from the project root and keep the terminal open.
 
 ```sh
-PORT=8766 ./start.sh
-cd sites/arena-weight-flow && npm test
+PORT=8766 bash start.sh
 ```
 
-From the repository root, with the captured session artifacts still present:
+From a second terminal in the same directory, run the Chapter 2 state suite using the current data response.
 
 ```sh
-node dashboards/ch2/tests/state.test.mjs /tmp/refactor-verification/baseline/api-1.json
-python3 /tmp/refactor-verification/verify-data.py
-python3 /tmp/refactor-verification/compare-semantics.py
-node /tmp/refactor-verification/shell.cjs
-node /tmp/refactor-verification/history.cjs
-node /tmp/refactor-verification/deeplink-retry.cjs
-node /tmp/refactor-verification/real-failures.cjs
-node /tmp/refactor-verification/scroll-retention.cjs
-node /tmp/refactor-verification/final-css.cjs
-node /tmp/refactor-verification/network.cjs
-git diff --check
+payload="$(mktemp)"
+curl -fsS http://127.0.0.1:8766/dashboard/ch2/api/data -o "$payload"
+node dashboards/ch2/tests/state.test.mjs "$payload"
+rm "$payload"
 ```
 
-The JSON results, before/after snapshots, scripts, and temporary screenshots are under `/tmp/refactor-verification/`. They are session-local artifacts and are not checked into this repository.
+To run the Chapter 1 source suites, use Node 22.12 or newer and install the dependencies in the editable source directory.
+
+```sh
+cd sites/arena-weight-flow
+npm ci
+npm test
+```
+
+The additional browser and hash-comparison checks described above were performed in the original November 17 QA session. Their temporary harness, baseline snapshots and traces were kept in that session's `/tmp/refactor-verification/` directory. The supplied preview images are under [output/playwright/](output/playwright/).
 
 ## Visual QA
 
