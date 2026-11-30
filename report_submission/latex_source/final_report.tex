@@ -4,7 +4,7 @@
 \begin{document}
 \pdfbookmark[0]{Part I. Overall work}{overall-work}
 \begingroup
-\linespread{0.94}\selectfont
+\linespread{1.00}\selectfont
 \begin{center}
 {\LARGE\bfseries From Open Labs to Closed Empires?\par}
 \vspace{3pt}
@@ -16,23 +16,23 @@ Wang Ling (3036839055) and Huang Shan (3036807507)\par}
 {\small The University of Hong Kong \textperiodcentered{} COMP7507 Visualization \& Visual Analytics (2026--27, Semester~1) \textperiodcentered{} Group~3\par}
 \end{center}
 \begin{abstract}
-Arena ranks language models through users' pairwise comparisons of their responses. On 22 May 2023, Vicuna led the first monthly snapshot in our series. By September 2026, all ten leading entries came from three organizations and had proprietary weights. We built an interactive visual analysis to ask how far this concentration extended. Monthly rank and license views reveal that open-weight models briefly recovered first place in early 2025 and still occupied nine of the final fifty leading positions. Financial and publication data also diverged. Alphabet and Meta both grew their sales from 2023 to 2024 while publishing fewer indexed AI papers. At the same time, estimated training costs at the upper end reached hundreds of millions of dollars. Beyond the leaderboard, the proprietary share of recorded Arena evaluations rose while the number of new Hugging Face repositories per quarter nearly tripled over the same eight quarters. The evidence supports concentration at the top of one benchmark alongside continued model publication on an open platform. It leaves open how costs affect entry and which models businesses actually use.
+Arena ranks language models through users' paired comparisons of their responses. In May 2023, Vicuna led the first monthly snapshot in our series. By September 2026, three organizations held the top ten places, all with proprietary models. We built five interactive dashboards to examine how far that concentration extended. Open-weight models briefly regained first place in 2025 and still held nine of the final fifty positions. Alphabet and Meta grew sales while publishing fewer indexed AI papers. Estimates for some frontier training runs reached hundreds of millions of dollars. Beyond the leaderboard, the proprietary share of recorded evaluations rose even as quarterly model repository creation on Hugging Face nearly tripled. Together, the findings locate concentration at the top of one benchmark while documenting continued model publication elsewhere.
 \end{abstract}
 \section*{Part I. Overall work}
 \addcontentsline{toc}{section}{Introduction and objectives}
 On 22 May 2023, models developed by academic and community teams held several of the leading positions on Arena. Vicuna-13B ranked first, Berkeley's Koala ranked fourth, and Stanford's Alpaca ranked seventh. Google also appeared near the top. In the September 2026 snapshot, the first ten positions belonged to Anthropic, Google and Meta. Taken alone, these two lists suggest that independent and academic developers lost the ability to compete. They also compare a leaderboard of thirteen entries with one of 401. Before looking for an explanation, we need to know how much of the apparent shift survives a comparable choice of ranks and dates~\cite{arena,chiang}.
 
-Our project pursues three concrete objectives: (1) to measure how Arena leaderboard composition, license tiers and the open-versus-closed frontier rank gap evolved across comparable snapshots; (2) to test our proposal's three candidate explanations---training-cost barriers, organizational scale and attention shifts, and enterprise adoption---across five coordinated dashboards without conflating distinct populations; and (3) to link those tracks at the organization level to verify where evidence aligns and where data coverage ends.
+We ask three questions. How did the composition of the leaderboard and the rank gap between open-weight and proprietary models change across comparable snapshots? Do differences in training costs, organizational scale, evaluation activity or business adoption help explain this shift? When we follow the same organization across datasets, which of these patterns still hold?
 
 Throughout, \emph{open-weight} describes a release whose trained weights are available, including releases with use restrictions (with Apache/MIT releases distinguished in the interface). An organization's sector and a model's weight access are separate attributes, since one company can release both open-weight and proprietary models. We use \emph{frontier} for leading ranks in Arena's overall text leaderboard, while later chapters retain their own populations, from notable models in Epoch data to U.S. employer businesses in Census BTOS.
 
 The analysis proceeds in five chapters. Chapter~1 traces changes in Arena rankings. Chapter~2 compares commercial scale and research output. Chapter~3 examines training costs and institutional resources. Chapter~4 follows evaluation, model sharing, talent flows and business adoption. Chapter~5 draws these measures together in case studies of Google and DeepSeek.
 
 \subsection*{Highlights of work}
-\begin{itemize}[leftmargin=1.35em,topsep=1.5pt,itemsep=1.5pt]
-\item Five interactive dashboards let readers change the rank cutoff, compare financial and research measures for the same organization, and test how the choice of model roster changes the proprietary share of evaluations. Selections persist as readers move between the story and its dashboards.
-\item Following two companies across datasets reveals a divergence that either view alone would miss. Alphabet and Meta both reported higher annual revenue in 2024 than in 2023, while both recorded fewer indexed AI publications over those same two complete years.
-\item Although several source datasets are objectively incomplete---including underfilled early leaderboard snapshots, missing training-cost disclosures, partial 2025 publication indexing and unquoted private labs---our coordinated visualizations and analyses still establish clear, defensible trends and conclusions while keeping coverage boundaries explicit.
+\begin{itemize}[leftmargin=1.35em,topsep=2pt,itemsep=2.5pt,parsep=0pt]
+\item \textbf{A changing leaderboard.} Open-weight models held 40 places in the first complete Top~50 in February 2024 and nine in September 2026, when proprietary models held all ten leading places. DeepSeek R1 ranked first in January and February 2025.
+\item \textbf{Commercial scale and research output.} Linking organizations across views shows that Alphabet and Meta both grew sales from 2023 to 2024 while publishing fewer indexed AI papers. Among notable models, the share produced by academia alone fell from 15.1\% in 2023 to 1.1\% in 2025.
+\item \textbf{Evaluation and model sharing.} Holding the Arena roster fixed at 61 models, the proprietary share of recorded votes rose from 50.7\% to 64.2\% between 2024Q1 and 2025Q4. Over the same eight quarters, new Hugging Face model repositories per quarter rose from 118,252 to 332,098.
 \end{itemize}
 \endgroup
 \clearpage

@@ -3,16 +3,32 @@
 The previous chapters measure different aspects of concentration. A model can lead a preference ranking while receiving a small share of the recorded evaluations, and the cost of a particular training run tells us little about its developer's total spending. The synthesis dashboard lets a reader select the same organization across these measures. The central question is whether the differences seen at the level of the whole leaderboard also appear in individual histories.
 
 \subsection{How much does the choice of snapshot matter?}
-The first view, \emph{The shift}, returns to the two ends of the overall Arena series. Its first snapshot, on 8 May 2023, contains ten entries, all open-weight. Chapter~1 takes the last available snapshot in each month. By its first monthly observation, on 22 May, the pool already contained thirteen models, including Google's proprietary PaLM~2 at rank~2. Even within the first month, which organizations occupied the top ranks depended on which models had entered the pool~\cite{arena}.
+The first view, \emph{The shift}, returns to the two ends of the overall Arena series. Its first snapshot, on 8 May 2023, contains ten entries, all open-weight (Figure~\ref{fig:ch5-snapshots}\subref{fig:ch5-snapshot-first}). Chapter~1 takes the last available snapshot in each month. By its first monthly observation, on 22 May, the pool already contained thirteen models, including Google's proprietary PaLM~2 at rank~2. Even within the first month, which organizations occupied the top ranks depended on which models had entered the pool~\cite{arena}.
 
-On 11 September 2026, all ten highest-rated entries in a pool of 401 had proprietary weights. Seven came from Anthropic, two from Google and one from Meta. In the Top~50 of that same snapshot, eight models (16\%) met the project's permissive-license criterion, and a ninth brought the open-weight count to 18\% when restricted licenses were included. The overview shows the rating bars in rank order and colors each by access. Its truncated rating axes make adjacent entries readable. Below them the vote-share line and quarterly repository bars revisit Chapter~4's two populations. Only the Arena series extends into 2026. Its September snapshot is later than the last repository observation~\cite{arena,aiindex,hf}.
+On 11 September 2026, all ten highest-rated entries in a pool of 401 had proprietary weights (Figure~\ref{fig:ch5-snapshots}\subref{fig:ch5-snapshot-last}). Seven came from Anthropic, two from Google and one from Meta. In the Top~50 of that same snapshot, eight models (16\%) met the project's permissive-license criterion, and a ninth brought the open-weight count to 18\% when restricted licenses were included. The overview shows the rating bars in rank order and colors each by access. Its truncated rating axes make adjacent entries readable. Below them the vote-share line and quarterly repository bars revisit Chapter~4's two populations. Only the Arena series extends into 2026. Its September snapshot is later than the last repository observation~\cite{arena,aiindex,hf}.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{.44\linewidth}
+\centering
+\includegraphics[width=\linewidth,trim=252bp 169bp 908bp 346bp,clip]{figures/contrib_hs_ch5_overview.png}
+\caption{8 May 2023, pool of 10 models}\label{fig:ch5-snapshot-first}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{.44\linewidth}
+\centering
+\includegraphics[width=\linewidth,trim=538bp 169bp 621bp 346bp,clip]{figures/contrib_hs_ch5_overview.png}
+\caption{11 September 2026, pool of 401 models}\label{fig:ch5-snapshot-last}
+\end{subfigure}
+\caption{The ten highest-rated models in the first and last overall Arena snapshots. The green and terracotta bars distinguish open-weight and proprietary models. Each panel spans its own rating range. Bar order identifies the leaders within each snapshot.}
+\label{fig:ch5-snapshots}
+\end{figure}
 
 \subsection{What does following one organization reveal?}
 In \emph{Compare the evidence}, the organization selector links the monthly best-rank line, individual estimates of training compute cost, monthly share of recorded votes and the listed share-price panel. The inverted rank axis places first at the top. Its log option expands the space between the leading ranks. The cost plot uses a logarithmic dollar axis for estimates of at least \$10,000 in 2023 U.S.\ dollars, colors points by model access and outlines the selected organization's points. The market panel indexes each of five listed share prices to 100 in January 2023. A direct ticker match exists for two of the 22 selectable organizations, Google and Meta~\cite{arena,yahoo,epoch}.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering\small
-\caption{Two organization selections in the linked view. Rank and vote share end in September 2026; cost is the maximum model estimate available for each organization.}
+\caption{Two organization selections in the linked view. Rank is the best rank of any model from the organization. Vote share aggregates recorded votes for all its models in the September 2026 snapshot. Cost is the maximum estimate among its matched models.}
 \label{tab:ch5cases}
 \begin{tabularx}{\linewidth}{@{}lX X@{}}
 \toprule
@@ -27,10 +43,9 @@ Listed price series & Alphabet (GOOGL) & No direct match\\
 \bottomrule
 \end{tabularx}
 \end{table}
-
 Selecting \emph{Google} highlights an organization with records on all four panels (Table~\ref{tab:ch5cases}). Eight consecutive months at rank~1 left a conspicuous plateau in the rank view, ending in January 2026. The highest Google cost estimate in this sample, \$30.72 million for Gemini~1.0 Ultra, dates to December 2023. Its position on the time axis matters. Assigning that estimate to the models that led in 2025 would link different releases. Alphabet's share-price index reached 383.44 in September 2026, relative to 100 in January 2023. It reflects the listed group, including activities outside model development.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \begin{subfigure}[b]{.485\linewidth}
 \centering
@@ -56,4 +71,4 @@ Selecting \emph{Google} highlights an organization with records on all four pane
 \label{fig:ch5linked}
 \end{figure}
 
-Switching to \emph{DeepSeek} reveals a different history (Figure~\ref{fig:ch5linked}). Its best model reached first in January and February 2025, then stood at rank~41 by September 2026, when the organization still accounted for 4.3\% of recorded votes. Four open-weight releases have cost estimates in the linked sample, from \$5.39 million for DeepSeek-V3 to \$6.77 million for DeepSeek-R1. No listed series is assigned to DeepSeek, so the five indexed stocks remain peer context. The comparison establishes a specific exception to persistent proprietary leadership. An open-weight model reached first place during the observed period. The final snapshot shows concentration in the ten highest positions, alongside the continued presence of open-weight models farther down the rankings. Whether one firm's spending caused a particular rank, or whether leaderboard success translated into business adoption, remains outside the observations linked here.
+Switching to \emph{DeepSeek} reveals a different history (Figure~\ref{fig:ch5linked}). Its best model reached first in January and February 2025, then stood at rank~41 in September 2026. In that snapshot, all DeepSeek models together accounted for 4.3\% of recorded votes. Four open-weight releases have cost estimates in the linked sample, from \$5.39 million for DeepSeek-V3 to \$6.77 million for DeepSeek-R1. No listed series is assigned to DeepSeek, so the five indexed stocks remain peer context. The comparison establishes a specific exception to persistent proprietary leadership. An open-weight model reached first place during the observed period. The final snapshot shows concentration in the ten highest positions, alongside the continued presence of open-weight models farther down the rankings. Whether one firm's spending caused a particular rank, or whether leaderboard success translated into business adoption, remains outside the observations linked here.
