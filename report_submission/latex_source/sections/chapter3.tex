@@ -7,7 +7,7 @@ The financial comparison leaves a more specific question. How large is the cost 
 
 The cost panel places each model at its publication date and estimated pre-training compute cost in 2023 U.S.\ dollars. Among the 288 records from 2023--2026 at or above \$0.8 million, 29 have a cost estimate in the Epoch source. For the other 259, the dashboard multiplies training compute by \$\(4\times10^{-18}\) per floating-point operation (FLOP). A logarithmic axis keeps million-dollar and hundred-million-dollar runs visible together. Color identifies the sector assigned from the organization name and marker shape distinguishes open and closed weights. A linear fit to log cost against time gives a factor of 1.83 per year for this selected sample~\cite{epoch}.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{subfigure}[t]{.49\linewidth}
 \centering
@@ -27,12 +27,11 @@ Figure~\ref{fig:ch3-costs}\subref{fig:ch3-training} makes clear why both the cos
 
 Dividing each selected funding figure by \$366 million puts unlike-sized institutions on a common scale (Figure~\ref{fig:ch3-costs}\subref{fig:ch3-funding}). The illustrative \$2 million academic lab budget covers 0.005 of the benchmark, and a \$15 million university computing allocation covers 0.041. The selected company amounts fall on both sides: \$300 million for AI21 Labs gives 0.82, while \$500 million for Cohere gives 1.37~\cite{openpitch}. The lollipop chart makes proximity to one run easy to judge. Its inputs include reported financing and illustrative budgets from different dates. Neither a firm's total financing nor a particular round tells us how much it could spend on one experiment.
 
-\clearpage
 \subsection{Who produced notable models?}
 
 The origin, compute and spending panels in Figure~\ref{fig:ch3-institutions} approach participation from three directions. The AI Index classifies each year's notable models by developer sector. A 100\% stacked bar preserves the distinction between work led by academia alone and industry--academia collaborations. From 2023 to 2025, the share attributed to academia alone fell from 15.1\% to 3.1\% to 1.1\%. The collaboration share fell from 25.2\% to 5.3\%, while industry alone rose from 58.0\% to 91.6\%~\cite{aiindex}. These are shares of the notable-model sample. They answer a different question from the counts of published papers in the preceding chapter.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{subfigure}[t]{.43\linewidth}
 \centering
