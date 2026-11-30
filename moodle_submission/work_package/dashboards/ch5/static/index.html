@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Synthesis · From Open Labs to Closed Empires</title>
+<link rel="stylesheet" href="/dashboard/ch5/static/css/style.css">
+<link rel="stylesheet" href="/static/chart-theme.css">
+<link rel="stylesheet" href="/static/embed.css">
+<link rel="stylesheet" href="/dashboard/ch5/static/css/report-layout.css">
+<script src="/static/embed-bridge.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-title">From Open Labs to Closed Empires</div>
+    <div class="brand-sub">Research synthesis · LLM frontier, 2023–2026</div>
+  </div>
+
+  <div class="pager">
+    <button id="prevBtn" class="pager-btn" title="Previous page (←)">◀</button>
+    <div class="pager-title">
+      <span id="pageIndex">1 / 2</span>
+      <span id="pageTitle">The shift</span>
+    </div>
+    <button id="nextBtn" class="pager-btn" title="Next page (→)">▶</button>
+  </div>
+
+  <div class="topbar-right">
+    <a class="ghost-btn" href="/">Report home ↗</a>
+  </div>
+</header>
+
+<div class="dots" id="dots"></div>
+
+<main id="main">
+
+  <!-- ============================ PAGE 1 · The shift ============================ -->
+  <section class="page" data-page="overview">
+    <div class="page-head">
+      <h1>The shift</h1>
+      <p class="lead">The leaderboard moved from a mixed early frontier to a top ten held by three proprietary-model organizations in September 2026. Recorded votes also tilted toward proprietary models, while open model production continued.</p>
+    </div>
+
+    <div class="kpi-row" id="kpis"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h2>Top-10 composition: first vs latest snapshot</h2><span class="hint">Arena overall</span></div>
+        <div class="flip-row">
+          <div id="flipA" class="chart chart-flip"></div>
+          <div id="flipB" class="chart chart-flip"></div>
+        </div>
+        <p class="footnote">The rating axis is truncated to show differences, so bars do not start at zero; color denotes weight access. The first pool contained only 10 models, so it has no Top 50. The last pool contained 401; its Top 50 was 16% permissively licensed and 18% open-weight including restricted licenses.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Votes and open-model supply</h2><span class="hint">Two separate measures</span></div>
+        <div id="miniVote" class="chart"></div>
+        <p class="footnote">Top: proprietary share of recorded Arena votes. Bottom: new Hugging Face repositories per quarter. The 2026 dashed vote segment has no matching repository data; repository count measures supply, not quality.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================ PAGE 2 · Compare evidence ============================ -->
+  <section class="page hidden" data-page="linked">
+    <div class="page-head">
+      <h1>Compare the evidence</h1>
+      <p class="lead">Choose one organization to follow its rank, model training cost, and recorded-vote share alongside listed-company market context. The charts reveal where evidence aligns and where coverage ends.</p>
+    </div>
+
+    <div class="org-picker"><label for="orgSelect">Organization</label><select id="orgSelect" aria-label="Select an organization"><option value="">Choose an organization</option></select><div class="chips" id="orgChips"></div></div>
+    <button id="logToggle" class="ghost-btn" type="button">Log scale: on</button>
+
+    <div class="card summary-card"><div class="card-head"><h2>Selected organization</h2><span class="hint" id="selHint">Choose an organization above</span></div><div id="orgCard" class="org-card"></div></div>
+
+    <div class="grid-2">
+      <div class="card"><div class="card-head"><h2>① Rank trajectory</h2><span class="hint">best rank / month</span></div>
+        <div id="L_rank" class="chart"></div></div>
+      <div class="card"><div class="card-head"><h2>② Training cost</h2><span class="hint">Epoch · US$ million (log)</span></div>
+        <div id="L_cost" class="chart"></div>
+        <p id="costCoverage" class="footnote"></p>
+        <p class="footnote">Only models with an Epoch training-cost estimate of at least US$0.01M in 2023 dollars are included. Green marks open-weight, red API/hosted-only, and gray unreleased or unknown models. The log-axis minimum is this cutoff.</p></div>
+      <div class="card"><div class="card-head"><h2>③ Recorded-vote share</h2><span class="hint">% of recorded votes</span></div>
+        <div id="L_vote" class="chart"></div></div>
+      <div class="card"><div class="card-head"><h2>④ Listed-company market context</h2><span class="hint">Share-price index · January 2023 = 100</span></div>
+        <div id="L_market" class="chart"></div>
+        <p id="marketCoverage" class="footnote"></p></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Interpretation</h2></div>
+      <p class="footnote" style="margin:0">
+        These measures have different units and coverage. Rank follows model releases; cost belongs to a model; recorded votes depend on the Arena pool; and share-price indices cover only listed firms. Compare direction and timing without combining them into a single score.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footbar">
+  <span id="footMeta">COMP7507 · Group 3</span>
+  <span class="dot">·</span>
+  <a href="/">Back to the visual report</a>
+</footer>
+
+<script src="/static/vendor/echarts.min.js"></script>
+<script src="/static/chart-theme.js"></script>
+<script src="/dashboard/ch5/static/js/report-layout.js"></script>
+<script src="/dashboard/ch5/static/js/app.js"></script>
+<script src="/static/bridge.js"></script></body>
+</html>
