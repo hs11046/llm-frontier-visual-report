@@ -7,6 +7,7 @@ Open the package's [starting page](../index.html) for the five dashboards, the r
 | [Final report](COMP7507_Group3_Final_Report.pdf) | Part I, pp. 1–14, references, p. 15, and Part II, pp. 16–29 |
 | [AI usage report](COMP7507_Group3_AI_Usage_Report.pdf) | Four pages covering the proposal, dashboards, integration and report preparation |
 | [LaTeX source](COMP7507_Group3_LaTeX_Source.zip) | The two main files, common style, chapter sources, references and figures |
+| [Moodle submission package](../moodle_submission/) | Exact submitted folder and [COMP7507_Group3_submission.zip](../moodle_submission/COMP7507_Group3_submission.zip) (final report PDF, AI usage PDF, `index.html`, and `work_package/`) |
 
 ## Individual contributions
 
